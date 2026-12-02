@@ -1,4 +1,4 @@
-# Practical 1 — Version B
+# Practical 1 — Version A + B (resolved)
 
 Branch: `digits/practical-1` · Folder: `digits/practical-1-git/` · Lab manual: Expt 2
 

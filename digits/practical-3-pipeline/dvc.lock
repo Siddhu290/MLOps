@@ -1,0 +1,61 @@
+schema: '2.0'
+stages:
+  collect:
+    cmd: python src/pipeline/collect.py --output data/raw/digits_raw.csv
+    deps:
+    - path: src/pipeline/collect.py
+      hash: md5
+      md5: d06c30dc9e5eca774bc93962013ed69d
+      size: 1146
+    outs:
+    - path: data/raw/digits_raw.csv
+      hash: md5
+      md5: 9116fd263140d3b991f1645467d4a3c8
+      size: 554688
+  preprocess:
+    cmd: python src/pipeline/preprocess.py --input data/raw/digits_raw.csv 
+      --output data/processed/digits_preprocessed.csv
+    deps:
+    - path: data/raw/digits_raw.csv
+      hash: md5
+      md5: 9116fd263140d3b991f1645467d4a3c8
+      size: 554688
+    - path: src/pipeline/preprocess.py
+      hash: md5
+      md5: d444b3ea4f44ed12d2d33206832de009
+      size: 1843
+    outs:
+    - path: data/processed/digits_preprocessed.csv
+      hash: md5
+      md5: 0523dbf1726434f9aae11eac86c718d2
+      size: 495374
+  features:
+    cmd: python src/pipeline/features.py --input 
+      data/processed/digits_preprocessed.csv --output 
+      data/processed/digits_features.csv
+    deps:
+    - path: data/processed/digits_preprocessed.csv
+      hash: md5
+      md5: 0523dbf1726434f9aae11eac86c718d2
+      size: 495374
+    - path: src/pipeline/features.py
+      hash: md5
+      md5: 95457c693ba85d49c488f08bda0b7555
+      size: 1670
+    outs:
+    - path: data/processed/digits_features.csv
+      hash: md5
+      md5: eefe859032166511c081d632bc2007f5
+      size: 558918
+  validate:
+    cmd: python src/pipeline/validate.py --input 
+      data/processed/digits_features.csv
+    deps:
+    - path: data/processed/digits_features.csv
+      hash: md5
+      md5: eefe859032166511c081d632bc2007f5
+      size: 558918
+    - path: src/pipeline/validate.py
+      hash: md5
+      md5: 604ca13972a1a87a4e7a92dcc9c9f4c4
+      size: 2321

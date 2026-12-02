@@ -1,4 +1,4 @@
-# Practical 1 — Git version control (Handwritten Digit)
+# Practical 1 — Version A
 
 Branch: `digits/practical-1` · Folder: `digits/practical-1-git/` · Lab manual: Expt 2
 
